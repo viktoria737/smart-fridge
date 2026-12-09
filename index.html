@@ -264,7 +264,6 @@
             color: #065f46;
             text-decoration: line-through;
         }
-        /* 🆕 Стили для базовых ингредиентов */
         .recipe-ingredients li.base-ingredient {
             background: #f9fafb;
             color: #9ca3af;
@@ -496,7 +495,6 @@
         const RECIPES_COLLAPSED_KEY = 'smart-fridge-recipes-collapsed';
         const EXCLUSIONS_KEY = 'smart-fridge-exclusions';
         
-        // 🆕 Обновлённые рецепты с разделением на ingredients и base_ingredients
         const FALLBACK_RECIPES = [
             { id: 1, name: "Сырники", time: 25, ingredients: ["творог", "яйцо"], base_ingredients: ["мука", "сахар"] },
             { id: 2, name: "Овсянка на молоке", time: 10, ingredients: ["молоко"], base_ingredients: ["овсянка", "сахар"] },
@@ -830,7 +828,6 @@
             renderRecipes();
         }
 
-        // 🆕 Обновлённая функция рендера с разделением ингредиентов
         function renderSpecificRecipes(matchedRecipes, customTitle, emptyReason = 'none') {
             const list = document.getElementById('recipes-list');
             const titleEl = document.getElementById('recipes-title');
@@ -878,7 +875,6 @@
                 const ingredients = document.createElement('ul');
                 ingredients.className = 'recipe-ingredients';
                 
-                // Отслеживаемые ингредиенты (из холодильника)
                 recipe.ingredients.forEach(ing => {
                     const li = document.createElement('li');
                     li.textContent = ing;
@@ -889,7 +885,6 @@
                     ingredients.appendChild(li);
                 });
                 
-                // 🆕 Базовые ингредиенты (всегда есть дома)
                 if (recipe.base_ingredients && recipe.base_ingredients.length > 0) {
                     const baseLabel = document.createElement('div');
                     baseLabel.className = 'base-label';
@@ -911,7 +906,6 @@
             });
         }
 
-        // 🆕 Обновлённая функция: считает процент только по ingredients, игнорируя base_ingredients
         function renderRecipes() {
             const available = new Set();
             products
@@ -921,7 +915,6 @@
             const matchedRecipes = recipes
                 .filter(recipe => !isRecipeExcluded(recipe.ingredients))
                 .map(recipe => {
-                    // 🆕 Считаем ТОЛЬКО по ingredients, игнорируем base_ingredients
                     const total = recipe.ingredients.length;
                     if (total === 0) return null;
                     const matched = recipe.ingredients.filter(ing => 
@@ -1144,7 +1137,7 @@
 
         function init() {
             loadProducts();
-            products = products.filter(p => p.status === 'active'); // или хранить consumed/discarded отдельно
+            products = products.filter(p => p.status === 'active');
             saveProducts();
             loadExclusions();
             setupEventListeners();
