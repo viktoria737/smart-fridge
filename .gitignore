@@ -70,3 +70,5 @@ temp/
 # Docker и CI/CD (опционально)
 # ==========================================
 docker-compose.override.yml
+
+.codeassistant/
